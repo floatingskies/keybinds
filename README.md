@@ -10,19 +10,12 @@ Lê os binds ativos com `hyprctl binds -j`, cruza comentários do
 
 ## Instalação em uma linha
 
-Com o GitHub CLI autenticado (`gh auth login`):
-
-```sh
-gh api repos/floatingskies/keybinds/contents/install.sh -H "Accept: application/vnd.github.raw" | sh
-```
-
-O script baixa o código, compila e instala o binário em `~/.local/bin`.
-Ele avisa se essa pasta não estiver no `PATH`. O repositório é privado, por
-isso o comando usa `gh`; quando ele for público, também funciona:
-
 ```sh
 curl -fsSL https://raw.githubusercontent.com/floatingskies/keybinds/main/install.sh | sh
 ```
+
+O script baixa o código, compila e instala o binário em `~/.local/bin`.
+Ele avisa se essa pasta não estiver no `PATH`.
 
 ## Compilar e instalar
 
