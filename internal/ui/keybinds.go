@@ -7,7 +7,7 @@ import (
 	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/floatingskies/arch-ops-keybinds/internal/sys"
+	"github.com/floatingskies/keybinds/internal/sys"
 )
 
 type bindsLoadedMsg struct {
@@ -208,7 +208,7 @@ func (t *keybindsView) View(w, h int) string {
 	switch {
 	case t.err != "":
 		body = fit(t.app.th.Danger.Render(wrapText(t.err, innerW)), innerW) + "\n\n" +
-			fit(t.app.th.Muted.Render("arch-ops reads binds with: hyprctl binds -j"), innerW) + "\n" +
+			fit(t.app.th.Muted.Render("source: hyprctl binds -j"), innerW) + "\n" +
 			fit(t.app.th.Muted.Render("Press R to try again."), innerW)
 	case t.loading && len(t.all) == 0:
 		body = fit(t.app.th.Muted.Render("reading Hyprland binds…"), innerW)

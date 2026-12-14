@@ -130,7 +130,7 @@ func (a *App) View() string {
 }
 
 func (a *App) header(w int) string {
-	left := a.th.Accent.Render(" arch-ops ") + a.th.Muted.Render("│") + a.th.Text.Render(" keybinds ")
+	left := a.th.Accent.Render(" keybinds ")
 	right := a.th.Muted.Render("? help ")
 	if a.kb.loading {
 		right = a.sp.View() + " "
@@ -158,7 +158,7 @@ func (a *App) helpBar(w int) string {
 	return fit(" "+help, w)
 }
 
-const globalHelp = `arch-ops keybinds — keys
+const globalHelp = `keybinds — keys
 
  enter             run the selected bind with hyprctl dispatch
  j / k, arrows     move the selection
@@ -168,7 +168,7 @@ const globalHelp = `arch-ops keybinds — keys
  esc               close this help
  q / ctrl+c        quit
 
-arch-ops reads binds with "hyprctl binds -j" and cross-checks
+The app reads binds with "hyprctl binds -j" and cross-checks
 inline comments in ~/.config/hypr/hyprland.conf.
 
 Hyprland 0.5x reports some binds as callbacks with index

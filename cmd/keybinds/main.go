@@ -6,13 +6,13 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/floatingskies/arch-ops-keybinds/internal/ui"
+	"github.com/floatingskies/keybinds/internal/ui"
 )
 
 func main() {
 	program := tea.NewProgram(ui.New(), tea.WithAltScreen())
 	if _, err := program.Run(); err != nil {
-		fmt.Fprintln(os.Stderr, "arch-ops-keybinds:", err)
+		fmt.Fprintln(os.Stderr, "keybinds:", err)
 		os.Exit(1)
 	}
 }

@@ -1,4 +1,4 @@
-# arch-ops-keybinds
+# keybinds
 
 TUI leve para consultar e executar os atalhos do Hyprland no Arch Linux.
 Lê os binds ativos com `hyprctl binds -j`, cruza comentários do
@@ -13,7 +13,7 @@ Lê os binds ativos com `hyprctl binds -j`, cruza comentários do
 Precisa de Go 1.24.2 ou mais novo.
 
 ```sh
-make build                 # gera bin/arch-ops-keybinds
+make build                 # gera bin/keybinds
 make install               # instala em /usr/local/bin (pede sudo)
 make install PREFIX=$HOME/.local   # instala em ~/.local/bin
 make run
@@ -39,15 +39,15 @@ Eles aparecem na tabela, mas `Enter` mostra um aviso em vez de despachar.
 ## Hyprland
 
 ```ini
-windowrulev2 = float, class:^(arch-ops-keybinds)$
-windowrulev2 = size 1100 700, class:^(arch-ops-keybinds)$
-windowrulev2 = center, class:^(arch-ops-keybinds)$
-windowrulev2 = suppressevent maximize, class:^(arch-ops-keybinds)$
+windowrulev2 = float, class:^(keybinds)$
+windowrulev2 = size 1100 700, class:^(keybinds)$
+windowrulev2 = center, class:^(keybinds)$
+windowrulev2 = suppressevent maximize, class:^(keybinds)$
 
-bind = SUPER SHIFT, K, exec, foot -a arch-ops-keybinds -e arch-ops-keybinds
+bind = SUPER SHIFT, K, exec, foot -a keybinds -e keybinds
 ```
 
-Para Alacritty, use `alacritty --class arch-ops-keybinds -e arch-ops-keybinds`.
+Para Alacritty, use `alacritty --class keybinds -e keybinds`.
 O valor de `class:` precisa ser igual ao app-id do terminal.
 
 Se a sua versão do Hyprland avisar que `windowrulev2` é antigo, use a sintaxe
@@ -58,24 +58,24 @@ equivalente dela; os nomes das regras são os mesmos.
 Em `~/.config/waybar/config`:
 
 ```json
-"custom/arch-ops-keybinds": {
+"custom/keybinds": {
     "format": "󰌌",
     "tooltip": true,
-    "tooltip-format": "arch-ops keybinds",
-    "on-click": "foot -a arch-ops-keybinds -e arch-ops-keybinds"
+    "tooltip-format": "keybinds",
+    "on-click": "foot -a keybinds -e keybinds"
 }
 ```
 
-Inclua `"custom/arch-ops-keybinds"` em `modules-right` (ou `modules-left`).
+Inclua `"custom/keybinds"` em `modules-right` (ou `modules-left`).
 No `style.css`:
 
 ```css
-#custom-arch-ops-keybinds {
+#custom-keybinds {
     padding: 0 10px;
     color: @foreground;
 }
 
-#custom-arch-ops-keybinds:hover {
+#custom-keybinds:hover {
     background: @background-alt;
 }
 ```

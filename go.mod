@@ -1,4 +1,4 @@
-module github.com/floatingskies/arch-ops-keybinds
+module github.com/floatingskies/keybinds
 
 go 1.24.2
 

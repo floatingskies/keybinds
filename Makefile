@@ -1,4 +1,4 @@
-APP      ?= arch-ops-keybinds
+APP      ?= keybinds
 PREFIX   ?= /usr/local
 BINDIR   ?= $(PREFIX)/bin
 GO       ?= go
