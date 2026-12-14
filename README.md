@@ -8,6 +8,22 @@ Lê os binds ativos com `hyprctl binds -j`, cruza comentários do
 - Apenas cores ANSI 16: herda o tema do terminal (Tokyo Night, Catppuccin, Gruvbox, Nord, Pywal…).
 - `Enter` executa o atalho com `hyprctl dispatch`.
 
+## Instalação em uma linha
+
+Com o GitHub CLI autenticado (`gh auth login`):
+
+```sh
+gh api repos/floatingskies/keybinds/contents/install.sh -H "Accept: application/vnd.github.raw" | sh
+```
+
+O script baixa o código, compila e instala o binário em `~/.local/bin`.
+Ele avisa se essa pasta não estiver no `PATH`. O repositório é privado, por
+isso o comando usa `gh`; quando ele for público, também funciona:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/floatingskies/keybinds/main/install.sh | sh
+```
+
 ## Compilar e instalar
 
 Precisa de Go 1.24.2 ou mais novo.
